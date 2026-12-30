@@ -25,54 +25,28 @@ body {
   padding: 0.7em 1.0em 1.2em;
 }
 .num { font-family: "Times New Roman", Georgia, "Songti SC", serif; }
-.rule { height: 0; border-top: 1px solid #000; margin: 0.55em 0; }
+.rule { height: 0; border-top: 1px solid #000; margin: 0.8em 0; }
 .rule.light { border-top: 1px solid #b0b0b0; }
 .center { text-align: center; }
 
-/* ============ 日期 + 时间 ============ */
-.datebar {
-  text-align: center;
-  font-size: 1.25em;
-  letter-spacing: 0.08em;
-  padding-top: 0.15em;
-}
-.clock {
-  text-align: center;
-  white-space: nowrap;
-  margin: 0.05em 0 0.02em;
-  line-height: 1.05;
-}
-.clock .hm {
-  font-size: 6.8em;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-.clock .ss {
-  font-size: 2.5em;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-/* ============ 农历 ============ */
-.lunar { text-align: center; padding: 0.15em 0 0.1em; }
-.lunar .big {
-  font-size: 2.75em;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.2;
-}
-.lunar .small {
-  font-size: 1.08em;
-  letter-spacing: 0.05em;
-  color: #000;
-  margin-top: 0.2em;
-}
-.lunar .small.dim { color: #444; font-size: 1.0em; }
+/* ============ 第一行：日期 | 时间 | 农历 三栏 ============ */
+.hdr { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.hdr td { vertical-align: middle; padding: 0; }
+.hdr td.h-date { width: 27%; text-align: left; }
+.hdr td.h-clock { width: 44%; text-align: center; white-space: nowrap; line-height: 1.02; }
+.hdr td.h-lunar { width: 29%; text-align: right; }
+.h-date .ymd { font-size: 0.86em; letter-spacing: 0; line-height: 1.35; }
+.h-date .wk { font-size: 1.15em; font-weight: 700; letter-spacing: 0.06em; margin-top: 0.1em; }
+.h-clock .hm { font-size: 4.6em; font-weight: 700; letter-spacing: 0; }
+.h-clock .ss { font-size: 1.5em; font-weight: 700; letter-spacing: 0.02em; }
+.h-lunar .lname { font-size: 0.7em; color: #555; letter-spacing: 0.18em; }
+.h-lunar .lday { font-size: 1.75em; font-weight: 700; letter-spacing: 0.02em; line-height: 1.25; }
+.h-lunar .lgz { font-size: 0.78em; color: #333; letter-spacing: 0.02em; line-height: 1.35; }
 
 /* ============ 黄历 宜忌 ============ */
 .yiji { width: 100%; border-collapse: collapse; }
 .yiji td {
-  padding: 0.32em 0.2em;
+  padding: 0.42em 0.2em;
   vertical-align: top;
   font-size: 1.1em;
   line-height: 1.5;
@@ -88,50 +62,44 @@ body {
   padding-right: 0;
 }
 .yiji td.txt { padding-left: 0.5em; letter-spacing: 0.04em; }
+.yiji td.txt .kw { white-space: nowrap; }
+/* 底部“值神/冲煞/彭祖”说明行：作为表格第三行，确保与“宜/忌”正文左边缘严丝合缝对齐 */
+.yiji tr.meta td {
+  border-top: 0;
+  padding: 0.6em 0.2em 0 0.22em;
+  font-size: 1.0em;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.yiji tr.meta td.lab { border-right: 0; }
+.yiji tr.meta td.txt { padding-left: 0.55em; }
 .almanac-meta {
-  text-align: center;
+  text-align: left;
   font-size: 1.0em;
   color: #333;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   line-height: 1.5;
 }
 
-/* ============ 天气 ============ */
-.weather-head {
-  text-align: center;
-  font-size: 1.05em;
-  padding-bottom: 0.1em;
-}
-.weather-head select {
-  font-family: inherit;
-  font-size: 1.25em;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #000;
-  background: #fff;
-  border: 1px solid #000;
-  border-radius: 0;
-  padding: 0.1em 0.25em;
-  max-width: 80%;
-}
+/* ============ 第三行：天气 ============ */
 .weather-now {
   text-align: center;
   line-height: 1.1;
-  margin-top: 0.1em;
+  margin-top: 0.05em;
 }
-.weather-now .temp { font-size: 3.3em; font-weight: 700; }
-.weather-now .desc { font-size: 1.55em; font-weight: 700; margin-left: 0.35em; letter-spacing: 0.05em; }
+.weather-now .temp { font-size: 3.0em; font-weight: 700; }
+.weather-now .desc { font-size: 1.5em; font-weight: 700; margin-left: 0.35em; letter-spacing: 0.05em; }
 .weather-detail {
   text-align: center;
   font-size: 0.98em;
   color: #333;
   letter-spacing: 0.02em;
-  line-height: 1.5;
+  line-height: 1.6;
 }
-.wfc { width: 100%; border-collapse: collapse; margin-top: 0.25em; font-size: 1.02em; }
+.wfc { width: 100%; border-collapse: collapse; margin-top: 0.3em; font-size: 1.02em; }
 .wfc td {
   border-top: 1px solid #c8c8c8;
-  padding: 0.22em 0.1em;
+  padding: 0.3em 0.1em;
   text-align: center;
   white-space: nowrap;
 }
@@ -139,13 +107,11 @@ body {
 .wfc td.day { text-align: left; padding-left: 0.2em; letter-spacing: 0.02em; }
 .wfc td.t { font-weight: 700; }
 
-/* ============ 页脚 ============ */
-.footer {
-  text-align: center;
-  font-size: 0.9em;
-  color: #444;
-  letter-spacing: 0.03em;
-}
+/* ============ 最后一行：更新/刷新（左） + 城市（右） ============ */
+.footer { width: 100%; border-collapse: collapse; font-size: 0.9em; color: #444; letter-spacing: 0.03em; }
+.footer td { padding: 0; vertical-align: middle; }
+.footer td.f-left { text-align: left; }
+.footer td.f-right { text-align: right; }
 .footer button {
   font-family: inherit;
   font-size: 0.95em;
@@ -156,58 +122,71 @@ body {
   padding: 0.1em 0.6em;
   margin-left: 0.4em;
 }
+.footer select {
+  font-family: inherit;
+  font-size: 1.0em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 0;
+  padding: 0.05em 0.15em;
+  max-width: 7em;
+}
 </style>
 </head>
 <body>
 <div id="wrap">
 
-  <!-- 日期 -->
-  <div class="datebar" id="dateText">&nbsp;</div>
-
-  <!-- 时间（秒实时更新） -->
-  <div class="clock" id="clockBox">
-    <span class="hm num" id="hm">--:--</span><span class="ss num" id="ss">:--</span>
-  </div>
+  <!-- 第一行：年月日+星期（左） 时间（中） 农历（右） -->
+  <table class="hdr">
+    <tr>
+      <td class="h-date">
+        <div class="ymd" id="dateText">&nbsp;</div>
+        <div class="wk" id="weekText">&nbsp;</div>
+      </td>
+      <td class="h-clock" id="clockBox">
+        <span class="hm num" id="hm">--:--</span><span class="ss num" id="ss">:--</span>
+      </td>
+      <td class="h-lunar">
+        <div class="lname">农历</div>
+        <div class="lday" id="lunarDay">&nbsp;</div>
+        <div class="lgz" id="lunarGz">&nbsp;</div>
+      </td>
+    </tr>
+  </table>
 
   <div class="rule"></div>
 
-  <!-- 农历 -->
-  <div class="lunar">
-    <div class="big" id="lunarDay">&nbsp;</div>
-    <div class="small" id="lunarGz">&nbsp;</div>
-    <div class="small dim" id="jieqiLine">&nbsp;</div>
-  </div>
-
-  <div class="rule"></div>
-
-  <!-- 黄历 -->
+  <!-- 第二行：黄历 -->
   <table class="yiji">
     <tr><td class="lab">宜</td><td class="txt" id="yi">&nbsp;</td></tr>
     <tr><td class="lab">忌</td><td class="txt" id="ji">&nbsp;</td></tr>
+    <tr class="meta"><td class="lab"></td><td class="txt"><div class="almanac-meta" id="ganzhiLine">&nbsp;</div><div class="almanac-meta" id="almanacMeta">&nbsp;</div><div class="almanac-meta" id="pengzu">&nbsp;</div></td></tr>
   </table>
-  <div class="almanac-meta" id="almanacMeta">&nbsp;</div>
-  <div class="almanac-meta" id="pengzu">&nbsp;</div>
 
   <div class="rule"></div>
 
-  <!-- 天气 -->
-  <div class="weather-head">
-    <select id="citySel"></select>
-  </div>
+  <!-- 第三行：天气（当前） -->
   <div class="weather-now">
     <span class="temp num" id="wTemp">--°</span><span class="desc" id="wDesc">--</span>
   </div>
   <div class="weather-detail" id="wDetail">正在获取天气…</div>
   <div class="weather-detail" id="wSun">&nbsp;</div>
+
+  <!-- 第四行：明天 / 后天 -->
   <table class="wfc" id="wfc"></table>
 
   <div class="rule light"></div>
 
-  <!-- 页脚 -->
-  <div class="footer">
-    <span id="updTime">--</span>
-    <button id="refreshBtn" type="button">刷新</button>
-  </div>
+  <!-- 最后一行：更新+刷新（左），城市（右） -->
+  <table class="footer">
+    <tr>
+      <td class="f-left"><span id="updTime">--</span><button id="refreshBtn" type="button">刷新</button></td>
+      <td class="f-right"><select id="citySel"></select></td>
+    </tr>
+  </table>
 
 </div>
 
@@ -8744,7 +8723,7 @@ body {
     if (!wrap) { return; }
     var h = window.innerHeight || document.documentElement.clientHeight || 800;
     var contentH = wrap.offsetHeight;
-    var pad = Math.round((h - contentH) * 0.42);
+    var pad = Math.round((h - contentH) * 0.5);
     if (pad < 0) { pad = 0; }
     if (pad > h * 0.28) { pad = Math.round(h * 0.28); }
     wrap.style.marginTop = pad + "px";
@@ -8810,7 +8789,8 @@ body {
   /* ================= 农历 / 黄历 ================= */
   function renderDateAndLunar(d) {
     setText("dateText",
-      d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 星期" + WEEK[d.getDay()]);
+      d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日");
+    setText("weekText", "星期" + WEEK[d.getDay()]);
 
     try {
       var solar = Solar.fromDate(d);
@@ -8824,8 +8804,7 @@ body {
       var gzYear = lunar.getYearInGanZhiExact();
       var gzMonth = lunar.getMonthInGanZhiExact();
       var gzDay = lunar.getDayInGanZhi();
-      setText("lunarGz",
-        gzYear + "年 · " + lunar.getYearShengXiao() + "年 · " + gzMonth + "月 " + gzDay + "日");
+      setText("lunarGz", gzYear + "年 · " + lunar.getYearShengXiao() + "年");
 
       /* 节气 */
       var todayJq = lunar.getJieQi();
@@ -8840,7 +8819,8 @@ body {
         line = prevJq.getName() + " 第" + (sincePrev + 1) + "天 · 距" +
                nextJq.getName() + " " + toNext + "天";
       }
-      setText("jieqiLine", line);
+      /* 月/日干支 + 节气，放到黄历说明行（与宜忌正文左对齐） */
+      setText("ganzhiLine", gzMonth + "月 " + gzDay + "日 · " + line);
 
       /* 宜 */
       var yi = lunar.getDayYi();
@@ -8848,7 +8828,11 @@ body {
       function joinList(arr) {
         if (!arr || !arr.length) { return "诸事不宜"; }
         var list = arr.length > 12 ? arr.slice(0, 12) : arr;
-        return list.join("　") + (arr.length > 12 ? " …" : "");
+        var out = [], i;
+        for (i = 0; i < list.length; i++) {
+          out.push("<span class=\"kw\">" + list[i] + "</span>");   /* 每个词不跨行断开 */
+        }
+        return out.join("　") + (arr.length > 12 ? " …" : "");
       }
       setText("yi", joinList(yi));
       setText("ji", joinList(ji));
@@ -8987,7 +8971,7 @@ body {
       "&timezone=auto&forecast_days=4";
     getJSON(base, function (err, data) {
       if (err || !data || !data.current) {
-        $("wDetail").innerHTML = "天气获取失败，请检查网络后点右下角刷新";
+        $("wDetail").innerHTML = "天气获取失败，请检查网络后点底部「刷新」";
         $("wTemp").innerHTML = "--°";
         $("wDesc").innerHTML = "";
         $("wSun").innerHTML = "";
@@ -9025,17 +9009,17 @@ body {
     }
     $("wSun").innerHTML = sun;
 
-    /* 未来几天 */
+    /* 第四行：只显示 明天 / 后天 */
     var rows = "";
     if (daily && daily.time) {
-      var labels = ["今天", "明天", "后天", "大后天"];
-      for (var i = 0; i < daily.time.length && i < 4; i++) {
+      var labels = ["明天", "后天"];
+      for (var i = 1; i < daily.time.length && i <= 2; i++) {
         var dt = new Date(daily.time[i] + "T00:00:00");
-        var lab = labels[i] + " " + (i === 0 ? "" : "周" + WEEK[dt.getDay()]);
+        var lab = labels[i - 1] + " 周" + WEEK[dt.getDay()];
         var lo = Math.round(daily.temperature_2m_min[i]);
         var hi = Math.round(daily.temperature_2m_max[i]);
         var pop = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
-        rows += "<tr><td class='day'>" + lab.trim() + "</td><td>" + descOf(daily.weather_code[i]) +
+        rows += "<tr><td class='day'>" + lab + "</td><td>" + descOf(daily.weather_code[i]) +
                 "</td><td class='t num'>" + lo + "°~" + hi + "°</td><td class='num'>" +
                 (pop === null || pop === undefined ? "" : pop + "%") + "</td></tr>";
       }
@@ -9043,7 +9027,7 @@ body {
     $("wfc").innerHTML = rows;
 
     var dd = new Date(ts);
-    $("updTime").innerHTML = "天气更新 " + pad2(dd.getHours()) + ":" + pad2(dd.getMinutes()) + "（" + city + "）";
+    $("updTime").innerHTML = "天气更新 " + pad2(dd.getHours()) + ":" + pad2(dd.getMinutes());
     centerVert();
   }
 
