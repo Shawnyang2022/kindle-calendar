@@ -8701,21 +8701,41 @@ body {
   }
   var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
 
-  /* ================= 自适应字号（Kindle 竖屏大字号） ================= */
-  function fitFont() {
-    var w = window.innerWidth || document.documentElement.clientWidth || 600;
-    var h = window.innerHeight || document.documentElement.clientHeight || 800;
-    var f = w / 40;                    /* 600px 宽 => 15px 基准 */
-    if (h > 0 && w > 0) {
-      var byH = h / 53;                /* 高度太小则整体收一点，减少滚动 */
-      if (byH < f) { f = byH; }
-    }
-    if (f > 26) { f = 26; }
-    if (f < 10) { f = 10; }
-    document.documentElement.style.fontSize = f.toFixed(2) + "px";
+  /* ================= 自适应字号：把整页撑满屏幕（尽可能大、且不溢出） ================= */
+  var FIT_IDS = ["clockBox", "dateText", "weekText", "lunarDay", "lunarGz", "ganzhiLine", "almanacMeta"];
+  function vr() {
+    return window.innerWidth || document.documentElement.clientWidth || 600;
   }
-  fitFont();
-  window.onresize = function () { fitFont(); centerVert(); };
+  function hr() {
+    return window.innerHeight || document.documentElement.clientHeight || 800;
+  }
+  /* 试一个基准字号，判断内容是否仍能完整放进屏幕 */
+  function fits(f, h) {
+    var root = document.documentElement, wrap = $("wrap"), i, el;
+    root.style.fontSize = f.toFixed(2) + "px";
+    wrap.style.marginTop = "0px";
+    if (wrap.offsetHeight > h * 0.99) { return false; }
+    if (root.scrollWidth > root.clientWidth + 1) { return false; }
+    for (i = 0; i < FIT_IDS.length; i++) {
+      el = $(FIT_IDS[i]);
+      if (el && el.scrollWidth > el.clientWidth + 1) { return false; }
+    }
+    return true;
+  }
+  /* 二分查找能放下的最大字号 */
+  function autoFit() {
+    var wrap = $("wrap");
+    if (!wrap) { return; }
+    var w = vr(), h = hr();
+    var lo = 8, hi = Math.max(20, w / 6), mid, best = 8, i;
+    for (i = 0; i < 11; i++) {
+      mid = (lo + hi) / 2;
+      if (fits(mid, h)) { best = mid; lo = mid; } else { hi = mid; }
+    }
+    document.documentElement.style.fontSize = best.toFixed(2) + "px";
+    centerVert();
+  }
+  window.onresize = function () { autoFit(); };
 
   /* ================= 竖向居中（竖屏上下不留空或不过挤） ================= */
   function centerVert() {
@@ -8723,8 +8743,7 @@ body {
     if (!wrap) { return; }
     var h = window.innerHeight || document.documentElement.clientHeight || 800;
     var contentH = wrap.offsetHeight;
-    var pad = Math.round((h - contentH) * 0.5);
-    if (pad < 0) { pad = 0; }
+    var pad = Math.round((h - contentH) * 0.5);    if (pad < 0) { pad = 0; }
     if (pad > h * 0.28) { pad = Math.round(h * 0.28); }
     wrap.style.marginTop = pad + "px";
   }
@@ -8851,7 +8870,7 @@ body {
     } catch (e) {
       setText("lunarDay", "农历数据异常");
     }
-    centerVert();
+    autoFit();
   }
 
   /* ================= 时钟（秒实时刷新） ================= */
@@ -9028,7 +9047,7 @@ body {
 
     var dd = new Date(ts);
     $("updTime").innerHTML = "天气更新 " + pad2(dd.getHours()) + ":" + pad2(dd.getMinutes());
-    centerVert();
+    autoFit();
   }
 
   /* ================= 启动 ================= */
@@ -9052,9 +9071,14 @@ body {
     };
     tick();
     setInterval(tick, 500);
-    centerVert();
+    autoFit();
     loadWeather(idx);
     setInterval(function () { loadWeather(curCityIdx); }, 20 * 60 * 1000);
+
+    /* 每 2 小时整页自动刷新一次：日期、农历、黄历、天气全部重新拉取（Kindle 可长期挂着不关） */
+    setTimeout(function () {
+      try { window.location.reload(); } catch (e) { window.location.href = window.location.href; }
+    }, 2 * 60 * 60 * 1000);
   }
 
   if (document.readyState === "complete" || document.readyState === "loaded") {
