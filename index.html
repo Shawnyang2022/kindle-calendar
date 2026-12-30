@@ -22,7 +22,7 @@ body {
 #wrap {
   max-width: 44em;
   margin: 0 auto;
-  padding: 0.7em 1.0em 1.2em;
+  padding: 0.55em 0.8em 0.8em;
 }
 .num { font-family: "Times New Roman", Georgia, "Songti SC", serif; }
 .rule { height: 0; border-top: 1px solid #000; margin: 0.8em 0; }
@@ -8702,7 +8702,8 @@ body {
   var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
 
   /* ================= 自适应字号：把整页撑满屏幕（尽可能大、且不溢出） ================= */
-  var FIT_IDS = ["clockBox", "dateText", "weekText", "lunarDay", "lunarGz", "ganzhiLine", "almanacMeta"];
+  var FIT_IDS = ["dateText", "weekText", "lunarDay", "lunarGz", "ganzhiLine", "almanacMeta"];
+  var SS_RATIO = 1.5 / 4.6;
   function vr() {
     return window.innerWidth || document.documentElement.clientWidth || 600;
   }
@@ -8714,7 +8715,7 @@ body {
     var root = document.documentElement, wrap = $("wrap"), i, el;
     root.style.fontSize = f.toFixed(2) + "px";
     wrap.style.marginTop = "0px";
-    if (wrap.offsetHeight > h * 0.99) { return false; }
+    if (wrap.offsetHeight > h * 0.995) { return false; }
     if (root.scrollWidth > root.clientWidth + 1) { return false; }
     for (i = 0; i < FIT_IDS.length; i++) {
       el = $(FIT_IDS[i]);
@@ -8722,17 +8723,72 @@ body {
     }
     return true;
   }
-  /* 二分查找能放下的最大字号 */
+  /* 时钟字号单独处理：直接给 px，让“时:分”正好占满中间那一栏，秒按同比例缩放 */
+  function setClock(hpx) {
+    var hm = $("hm"), ss = $("ss");
+    if (hm) { hm.style.fontSize = hpx.toFixed(1) + "px"; }
+    if (ss) { ss.style.fontSize = (hpx * SS_RATIO).toFixed(1) + "px"; }
+  }
+  /* 在“只按宽度”的前提下试排，把中栏的 90% 占满（用两个 span 的实际宽度量，避免表格单元格宽度把数值吃平） */
+  function clockTextWidth() {
+    var hm = $("hm"), ss = $("ss");
+    return (hm ? hm.offsetWidth : 0) + (ss ? ss.offsetWidth : 0);
+  }
+  function fitClockWidth() {
+    var box = $("clockBox"), target = box.clientWidth * 0.90, est = 100, i, cw;
+    setClock(200);
+    cw = clockTextWidth();
+    if (cw > 0) { est = 200 * target / cw; }
+    if (!(est > 8) || !isFinite(est)) { est = 100; }
+    for (i = 0; i < 4; i++) {
+      setClock(est);
+      cw = clockTextWidth();
+      if (cw <= 0) { break; }
+      est = est * target / cw * 0.995;
+      if (Math.abs(cw - target) / target < 0.01) { break; }
+    }
+    setClock(est);
+    return est;
+  }
+  /* 求能放下的最大基准字号：在两个字号上各量一次高度，线性反解目标字号，再微调 */
+  function fitBase(h) {
+    var wrap = $("wrap"), root = document.documentElement, limit = h * 0.995, i;
+    wrap.style.marginTop = "0px";
+    root.style.fontSize = "14px";
+    var h1 = wrap.offsetHeight;
+    root.style.fontSize = "28px";
+    var h2 = wrap.offsetHeight;
+    var a = (h2 - h1) / 14, b = h1 - 14 * a, f;
+    if (!(a > 0) || !isFinite(a)) { f = 28; } else { f = (limit - b) / a; }
+    if (!(f > 4) || !isFinite(f)) { f = 14; }
+    if (f > 90) { f = 90; }
+    for (i = 0; i < 8; i++) {           /* 太高就缩 */
+      if (fits(f, h)) { break; }
+      f = f * 0.97;
+    }
+    for (i = 0; i < 5; i++) {           /* 还有余量就再大一点 */
+      if (!fits(f * 1.015, h)) { break; }
+      f = f * 1.015;
+    }
+    while (!fits(f, h)) { f = f * 0.97; }
+    root.style.fontSize = f.toFixed(2) + "px";
+    return f;
+  }
+  /* 整体自适应：两轮（第一轮忽略时钟高度，第二轮带上真实时钟） */
   function autoFit() {
     var wrap = $("wrap");
     if (!wrap) { return; }
-    var w = vr(), h = hr();
-    var lo = 8, hi = Math.max(20, w / 6), mid, best = 8, i;
-    for (i = 0; i < 11; i++) {
-      mid = (lo + hi) / 2;
-      if (fits(mid, h)) { best = mid; lo = mid; } else { hi = mid; }
+    var h = hr(), i;
+    setClock(4);
+    fitBase(h);
+    fitClockWidth();
+    var f = fitBase(h);
+    fitClockWidth();
+    /* 兜底：仍然超高就再缩一点 */
+    for (i = 0; i < 8 && wrap.offsetHeight > h * 0.995; i++) {
+      f = f * 0.97;
+      document.documentElement.style.fontSize = f.toFixed(2) + "px";
     }
-    document.documentElement.style.fontSize = best.toFixed(2) + "px";
     centerVert();
   }
   window.onresize = function () { autoFit(); };
